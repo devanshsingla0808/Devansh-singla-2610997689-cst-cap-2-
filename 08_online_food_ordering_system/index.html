@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Food Ordering and Billing System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8fafc;
+            margin: 30px;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 740px;
+            background-color: #ffffff;
+            padding: 25px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        h1 {
+            color: #0f766e;
+            margin-top: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 9px 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #e2e8f0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #0f766e;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #115e59;
+        }
+        #orderSummary {
+            margin-top: 18px;
+            padding: 15px;
+            background-color: #f1f5f9;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Online Food Ordering and Billing System</h1>
+        <p>Available menu items are listed below. Check the browser console (<strong>F12</strong>) for array utility outputs.</p>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Item ID</th>
+                    <th>Item Name</th>
+                    <th>Price (&#8377;)</th>
+                    <th>Availability</th>
+                </tr>
+            </thead>
+            <tbody id="menuBody"></tbody>
+        </table>
+
+        <button type="button" onclick="placeOrder()">Place Food Order</button>
+        <div id="orderSummary">No order placed yet.</div>
+    </div>
+
+    <script>
+        // Array of objects storing at least five food items
+        let menuItems = [
+            { itemId: 101, name: "Paneer Butter Masala", price: 240, available: true },
+            { itemId: 102, name: "Masala Dosa", price: 140, available: true },
+            { itemId: 103, name: "Vegetable Biryani", price: 210, available: true },
+            { itemId: 104, name: "Punjabi Samosa", price: 60, available: true },
+            { itemId: 105, name: "Gulab Jamun", price: 80, available: false }
+        ];
+
+        // Demonstrating all required JavaScript data types
+        let restaurantName = "Spice Courtyard";                      // String
+        let discountThreshold = 500;                                 // Number
+        let isOpenNow = true;                                        // Boolean
+        let activeCoupon = null;                                     // Null
+        let specialNote;                                             // Undefined
+        let restaurantInfo = { city: "Chandigarh", rating: 4.6 };    // Object
+        let cuisines = ["North Indian", "South Indian", "Desserts"]; // Array
+
+        console.log("String (restaurantName):", restaurantName, "| typeof:", typeof restaurantName);
+        console.log("Number (discountThreshold):", discountThreshold, "| typeof:", typeof discountThreshold);
+        console.log("Boolean (isOpenNow):", isOpenNow, "| typeof:", typeof isOpenNow);
+        console.log("Null (activeCoupon):", activeCoupon, "| typeof:", typeof activeCoupon);
+        console.log("Undefined (specialNote):", specialNote, "| typeof:", typeof specialNote);
+        console.log("Object (restaurantInfo):", restaurantInfo);
+        console.log("Array (cuisines):", cuisines);
+
+        // Render menu table dynamically
+        let menuBody = document.getElementById("menuBody");
+        menuItems.forEach(function (item) {
+            let row = document.createElement("tr");
+            row.innerHTML =
+                "<td>" + item.itemId + "</td>"
+                + "<td>" + item.name + "</td>"
+                + "<td>" + item.price + "</td>"
+                + "<td>" + (item.available ? "Available" : "Out of Stock") + "</td>";
+            menuBody.appendChild(row);
+        });
+
+        // find() - search food item by Item ID
+        let foundItem = menuItems.find(function (item) {
+            return item.itemId === 101;
+        });
+        console.log("find() - Food Item with ID 101:", foundItem);
+
+        // map() - array containing only names of all available food items
+        let availableItemNames = menuItems
+            .filter(function (item) { return item.available; })
+            .map(function (item) { return item.name; });
+        console.log("map() - Available Food Item Names:", availableItemNames);
+
+        // filter() - all food items priced below ₹200
+        let budgetItems = menuItems.filter(function (item) {
+            return item.price < 200;
+        });
+        console.log("filter() - Food Items Below ₹200:", budgetItems);
+
+        // forEach() - name and price of each available food item
+        console.log("forEach() - Available Food Items & Prices:");
+        menuItems.forEach(function (item) {
+            if (item.available) {
+                console.log(item.name + " - ₹" + item.price);
+            }
+        });
+
+        // reduce() - total value of all food items in the menu
+        let totalMenuValue = menuItems.reduce(function (sum, item) {
+            return sum + item.price;
+        }, 0);
+        console.log("reduce() - Total Value of All Menu Items: ₹" + totalMenuValue);
+
+        function placeOrder() {
+            let customerName = prompt("Enter customer name:");
+            if (customerName === null || customerName.trim() === "") {
+                customerName = "Guest Customer";
+            }
+
+            let idInput = Number(prompt("Enter Item ID to order (101, 102, 103, or 104):", "101"));
+            let selectedItem = menuItems.find(function (item) {
+                return item.itemId === idInput && item.available;
+            });
+
+            if (!selectedItem) {
+                alert("Selected item is unavailable or invalid. Defaulting to Item 101 (Paneer Butter Masala).");
+                selectedItem = menuItems.find(function (item) {
+                    return item.itemId === 101;
+                });
+            }
+
+            let quantity = Number(prompt("Enter quantity for " + selectedItem.name + ":", "3"));
+            if (isNaN(quantity) || quantity <= 0) {
+                alert("Invalid quantity! Please enter a positive number.");
+                return;
+            }
+
+            let isRegisteredMember = confirm("Are you a registered member of the restaurant?\nOK = Yes, Cancel = No");
+
+            // Arithmetic & assignment operators
+            let totalOrderAmount = selectedItem.price;
+            totalOrderAmount *= quantity;
+
+            let finalPayableAmount = totalOrderAmount;
+
+            // Comparison & logical operators
+            let qualifiesForDiscount = totalOrderAmount >= 500;
+            let memberDiscountEligible = isRegisteredMember && qualifiesForDiscount;
+
+            // Conditional (ternary) operator
+            let discountRate = qualifiesForDiscount ? (memberDiscountEligible ? 0.15 : 0.05) : 0;
+            let discountAmount = totalOrderAmount * discountRate;
+
+            finalPayableAmount -= discountAmount;
+
+            let billingSummary =
+                "===== ORDER BILLING SUMMARY =====\n"
+                + "Customer Name: " + customerName + "\n"
+                + "Selected Food Item: " + selectedItem.name + " (₹" + selectedItem.price + ")\n"
+                + "Quantity: " + quantity + "\n"
+                + "Total Amount: ₹" + totalOrderAmount.toFixed(2) + "\n"
+                + "Discount Received: ₹" + discountAmount.toFixed(2) + " (" + (discountRate * 100) + "%)\n"
+                + "Final Payable Amount: ₹" + finalPayableAmount.toFixed(2);
+
+            alert(billingSummary);
+
+            document.getElementById("orderSummary").innerHTML =
+                "<strong>Customer Name:</strong> " + customerName + "<br>"
+                + "<strong>Selected Food Item:</strong> " + selectedItem.name + "<br>"
+                + "<strong>Quantity:</strong> " + quantity + "<br>"
+                + "<strong>Membership Status:</strong> " + (isRegisteredMember ? "Registered Member" : "Non-Registered Customer") + "<br>"
+                + "<strong>Total Amount:</strong> &#8377;" + totalOrderAmount.toFixed(2) + "<br>"
+                + "<strong>Discount Received:</strong> &#8377;" + discountAmount.toFixed(2) + " (" + (discountRate * 100) + "%)<br>"
+                + "<strong>Final Payable Amount:</strong> &#8377;" + finalPayableAmount.toFixed(2);
+        }
+
+        window.addEventListener("load", function () {
+            setTimeout(placeOrder, 150);
+        });
+    </script>
+</body>
+</html>

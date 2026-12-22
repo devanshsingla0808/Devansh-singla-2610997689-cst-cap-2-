@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University Student Record Management System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f8fafc;
+            margin: 30px;
+            color: #1e293b;
+        }
+        .panel {
+            max-width: 820px;
+            background-color: #ffffff;
+            padding: 25px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        h1 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+        pre {
+            background-color: #f1f5f9;
+            padding: 16px;
+            border-radius: 4px;
+            overflow-x: auto;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <h1>University Student Record Management System</h1>
+        <p>Open the browser Developer Console (<strong>F12</strong>) to inspect every <code>console.log()</code> result. The same output is mirrored below.</p>
+        <pre id="output"></pre>
+    </div>
+
+    <script>
+        // Array of objects storing records of at least five students
+        let students = [
+            { studentId: 1, name: "Aarav Sharma", marks: 75, attendance: 85 },
+            { studentId: 2, name: "Priya Nair", marks: 55, attendance: 90 },
+            { studentId: 3, name: "Rohan Mehta", marks: 82, attendance: 78 },
+            { studentId: 4, name: "Neha Gupta", marks: 64, attendance: 94 },
+            { studentId: 5, name: "Simran Kaur", marks: 91, attendance: 88 }
+        ];
+
+        // 1. find() - student whose Student ID is 3
+        let studentId3 = students.find(function (student) {
+            return student.studentId === 3;
+        });
+        console.log("Student with ID 3 (find):", studentId3);
+
+        // 2. map() - new array containing only student names
+        let studentNames = students.map(function (student) {
+            return student.name;
+        });
+        console.log("All Student Names (map):", studentNames);
+
+        // 3. filter() - students who scored 60 or more marks
+        let highScorers = students.filter(function (student) {
+            return student.marks >= 60;
+        });
+        console.log("Students with Marks >= 60 (filter):", highScorers);
+
+        // 4. forEach() - name and marks of each student
+        console.log("Name and Marks of Each Student (forEach):");
+        let forEachLines = [];
+        students.forEach(function (student) {
+            let line = "Name: " + student.name + ", Marks: " + student.marks;
+            console.log(line);
+            forEachLines.push(line);
+        });
+
+        // 5. reduce() - total marks obtained by all students
+        let totalMarks = students.reduce(function (sum, student) {
+            return sum + student.marks;
+        }, 0);
+        console.log("Total Marks (reduce):", totalMarks);
+
+        // 6. reduce() - average marks of all students
+        let averageMarks = students.reduce(function (sum, student) {
+            return sum + student.marks;
+        }, 0) / students.length;
+        console.log("Average Marks (reduce):", averageMarks.toFixed(2));
+
+        // Display output on the webpage
+        document.getElementById("output").textContent =
+            "1. Student with ID 3 (find):\n"
+            + JSON.stringify(studentId3, null, 2) + "\n\n"
+            + "2. All Student Names (map):\n"
+            + JSON.stringify(studentNames) + "\n\n"
+            + "3. Students Scoring 60 or More (filter):\n"
+            + JSON.stringify(highScorers, null, 2) + "\n\n"
+            + "4. Name and Marks of Each Student (forEach):\n"
+            + forEachLines.join("\n") + "\n\n"
+            + "5. Total Marks (reduce): " + totalMarks + "\n"
+            + "6. Average Marks (reduce): " + averageMarks.toFixed(2);
+    </script>
+</body>
+</html>

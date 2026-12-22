@@ -1,0 +1,47 @@
+/* Universal selector: set text color of all HTML elements to dark grey */
+* {
+    color: darkgrey;
+    font-family: Arial, sans-serif;
+}
+
+/* Grouping selector: set background color of main heading and all paragraphs to light grey */
+h1, p {
+    background-color: lightgrey;
+}
+
+/* Element selector: change text color of all paragraph elements to dark green */
+p {
+    color: darkgreen;
+    padding: 8px 12px;
+    margin: 8px 0;
+    border-radius: 4px;
+}
+
+/* ID selector: set background color of main heading to light blue */
+#main-heading {
+    background-color: lightblue;
+    padding: 16px;
+    text-align: center;
+    border-radius: 6px;
+}
+
+/* Class selector: set background color of event information section to light yellow */
+.event-info {
+    background-color: lightyellow;
+    padding: 18px;
+    margin: 20px auto;
+    max-width: 650px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+}
+
+/* Span highlights */
+.event-name {
+    color: blue;
+    font-weight: bold;
+}
+
+.event-venue {
+    color: red;
+    font-weight: bold;
+}

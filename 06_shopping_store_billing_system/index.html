@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Store Billing System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+            margin: 30px;
+            color: #1e293b;
+        }
+        .card {
+            max-width: 580px;
+            background-color: #ffffff;
+            padding: 25px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+        }
+        h1 {
+            color: #1e3a8a;
+            margin-top: 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #1e3a8a;
+            color: #ffffff;
+            border: none;
+            border-radius: 4px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        #summary {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Shopping Store Billing System</h1>
+        <p>Click the button below to enter customer details and generate the final bill.</p>
+        <button type="button" onclick="generateBill()">Generate Bill</button>
+        <div id="summary">No bill generated yet. Open the console (F12) to view all JavaScript data types.</div>
+    </div>
+
+    <script>
+        // Demonstrating all required JavaScript data types
+        let storeName = "City Mart Superstore";                                    // String
+        let storePinCode = 140401;                                                 // Number
+        let isStoreOpen = true;                                                    // Boolean
+        let appliedCoupon = null;                                                  // Null
+        let customerRemarks;                                                       // Undefined
+        let storeDetails = { branch: "Rajpura", state: "Punjab", openDays: 7 };    // Object
+        let categories = ["Groceries", "Electronics", "Clothing", "Stationery"];   // Array
+
+        console.log("String (storeName):", storeName, "| typeof:", typeof storeName);
+        console.log("Number (storePinCode):", storePinCode, "| typeof:", typeof storePinCode);
+        console.log("Boolean (isStoreOpen):", isStoreOpen, "| typeof:", typeof isStoreOpen);
+        console.log("Null (appliedCoupon):", appliedCoupon, "| typeof:", typeof appliedCoupon);
+        console.log("Undefined (customerRemarks):", customerRemarks, "| typeof:", typeof customerRemarks);
+        console.log("Object (storeDetails):", storeDetails, "| typeof:", typeof storeDetails);
+        console.log("Array (categories):", categories, "| Array.isArray:", Array.isArray(categories));
+
+        function generateBill() {
+            let customerName = prompt("Enter customer name:");
+            if (customerName === null || customerName.trim() === "") {
+                customerName = "Guest Customer";
+            }
+
+            let amountInput = prompt("Enter purchase amount (₹):");
+            let purchaseAmount = Number(amountInput);
+
+            if (isNaN(purchaseAmount) || purchaseAmount < 0) {
+                alert("Invalid input! Please enter a valid non-negative purchase amount.");
+                return;
+            }
+
+            let isPremiumMember = confirm("Is the customer a Premium Member?\nClick OK for Yes, Cancel for No.");
+
+            // Comparison & logical operators
+            let isEligibleAmount = purchaseAmount >= 2000;
+            let isPremiumEligible = isPremiumMember && isEligibleAmount;
+
+            // Conditional (ternary) operator for discount decision
+            let discountRate = isEligibleAmount ? (isPremiumEligible ? 0.20 : 0.10) : 0;
+
+            // Arithmetic operators
+            let discountAmount = purchaseAmount * discountRate;
+
+            // Assignment operators to update billing amount
+            let finalPayableAmount = purchaseAmount;
+            finalPayableAmount -= discountAmount;
+
+            let membershipStatus = isPremiumMember ? "Premium Member" : "Regular Member";
+
+            let summaryText =
+                "===== BILLING SUMMARY =====\n"
+                + "Customer Name: " + customerName + "\n"
+                + "Purchase Amount: ₹" + purchaseAmount.toFixed(2) + "\n"
+                + "Membership Status: " + membershipStatus + "\n"
+                + "Discount Received: ₹" + discountAmount.toFixed(2) + " (" + (discountRate * 100) + "%)\n"
+                + "Final Payable Amount: ₹" + finalPayableAmount.toFixed(2);
+
+            alert(summaryText);
+
+            document.getElementById("summary").innerHTML =
+                "<strong>Customer Name:</strong> " + customerName + "<br>"
+                + "<strong>Purchase Amount:</strong> &#8377;" + purchaseAmount.toFixed(2) + "<br>"
+                + "<strong>Membership Status:</strong> " + membershipStatus + "<br>"
+                + "<strong>Discount Received:</strong> &#8377;" + discountAmount.toFixed(2) + " (" + (discountRate * 100) + "%)<br>"
+                + "<strong>Final Payable Amount:</strong> &#8377;" + finalPayableAmount.toFixed(2);
+        }
+
+        window.addEventListener("load", function () {
+            setTimeout(generateBill, 150);
+        });
+    </script>
+</body>
+</html>

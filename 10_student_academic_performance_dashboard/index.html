@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Academic Performance Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            margin: 0;
+            padding: 25px;
+            color: #1e293b;
+        }
+
+        #dashboard-title {
+            text-align: center;
+            color: #1e3a8a;
+            font-size: 28px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-container {
+            max-width: 940px;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 24px;
+        }
+
+        .flex-sections {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .section-card {
+            flex: 1 1 360px;
+            background-color: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            padding: 18px;
+        }
+
+        .section-card h2 {
+            margin-top: 0;
+            font-size: 18px;
+            color: #0f172a;
+            border-bottom: 2px solid #cbd5e1;
+            padding-bottom: 6px;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .inline-label {
+            display: inline-block;
+            font-weight: normal;
+            margin-right: 12px;
+            margin-top: 6px;
+        }
+
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            height: 36px;
+            padding: 6px 10px;
+            margin-top: 5px;
+            border: 1px solid #94a3b8;
+            border-radius: 4px;
+            box-sizing: border-box;
+            font-size: 14px;
+        }
+
+        input[type="text"]:hover,
+        input[type="number"]:hover,
+        select:hover {
+            border-color: #2563eb;
+            background-color: #f0f9ff;
+        }
+
+        .criteria-list {
+            margin: 14px 0 0 0;
+            padding-left: 20px;
+            font-size: 13px;
+            color: #475569;
+            line-height: 1.7;
+        }
+
+        .btn-row {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background-color: #1e3a8a;
+            color: #ffffff;
+        }
+
+        .btn-primary:hover {
+            background-color: #1d4ed8;
+        }
+
+        .btn-secondary {
+            background-color: #64748b;
+            color: #ffffff;
+        }
+
+        .btn-secondary:hover {
+            background-color: #475569;
+        }
+
+        #output-box {
+            margin-top: 22px;
+            padding: 18px;
+            border-radius: 6px;
+            display: none;
+            line-height: 1.7;
+        }
+
+        .result-pass {
+            background-color: #ecfdf5;
+            border: 1px solid #10b981;
+            color: #064e3b;
+        }
+
+        .result-fail {
+            background-color: #fef2f2;
+            border: 1px solid #ef4444;
+            color: #991b1b;
+        }
+    </style>
+</head>
+<body>
+    <h1 id="dashboard-title">Student Academic Performance Dashboard</h1>
+
+    <div class="dashboard-container">
+        <!-- novalidate allows custom JavaScript range validation messages to display reliably -->
+        <form id="performanceForm" novalidate onsubmit="return evaluatePerformance(event)">
+            <div class="flex-sections">
+                <div class="section-card">
+                    <h2>Student Details</h2>
+
+                    <label for="stuName">Student Name:</label>
+                    <input type="text" id="stuName" placeholder="Enter student full name" required>
+
+                    <label for="stuId">Student ID:</label>
+                    <input type="number" id="stuId" placeholder="Enter numeric ID (e.g. 101)" min="1" max="999999" required>
+
+                    <label for="stuCourse">Course:</label>
+                    <select id="stuCourse" required>
+                        <option value="">-- Select Course --</option>
+                        <option value="BCA (AI & ML)">BCA (AI &amp; ML)</option>
+                        <option value="BCA">BCA</option>
+                        <option value="B.Tech CSE">B.Tech CSE</option>
+                        <option value="B.Sc. IT">B.Sc. IT</option>
+                    </select>
+
+                    <label>Gender:</label>
+                    <input type="radio" id="genderMale" name="gender" value="Male" checked>
+                    <label for="genderMale" class="inline-label">Male</label>
+                    <input type="radio" id="genderFemale" name="gender" value="Female">
+                    <label for="genderFemale" class="inline-label">Female</label>
+                    <input type="radio" id="genderOther" name="gender" value="Other">
+                    <label for="genderOther" class="inline-label">Other</label>
+
+                    <label>Subjects Enrolled:</label>
+                    <input type="checkbox" id="subWeb" name="subjects" value="Web Technologies" checked>
+                    <label for="subWeb" class="inline-label">Web Technologies</label>
+                    <input type="checkbox" id="subPy" name="subjects" value="Python & AI" checked>
+                    <label for="subPy" class="inline-label">Python &amp; AI</label>
+                    <input type="checkbox" id="subDbms" name="subjects" value="DBMS" checked>
+                    <label for="subDbms" class="inline-label">DBMS</label>
+                </div>
+
+                <div class="section-card">
+                    <h2>Subject Marks (0 - 100)</h2>
+
+                    <label for="marks1">Web Technologies Marks:</label>
+                    <input type="number" id="marks1" placeholder="Enter marks (0 - 100)" min="0" max="100" required>
+
+                    <label for="marks2">Python &amp; AI Marks:</label>
+                    <input type="number" id="marks2" placeholder="Enter marks (0 - 100)" min="0" max="100" required>
+
+                    <label for="marks3">DBMS Marks:</label>
+                    <input type="number" id="marks3" placeholder="Enter marks (0 - 100)" min="0" max="100" required>
+
+                    <h2 style="margin-top: 18px;">Grading Criteria</h2>
+                    <ul class="criteria-list">
+                        <li>90–100: Grade A+</li>
+                        <li>80–89: Grade A</li>
+                        <li>70–79: Grade B</li>
+                        <li>60–69: Grade C</li>
+                        <li>40–59: Grade D</li>
+                        <li>Below 40: Fail</li>
+                    </ul>
+
+                    <div class="btn-row">
+                        <button type="submit" class="btn btn-primary">Calculate Performance</button>
+                        <button type="reset" class="btn btn-secondary" onclick="clearOutput()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <div id="output-box"></div>
+    </div>
+
+    <script>
+        window.addEventListener("load", function () {
+            alert("Welcome to the Student Academic Performance Dashboard!");
+            let proceed = confirm("Would you like to calculate your academic performance now?");
+            if (proceed) {
+                let promptedName = prompt("Please enter the student's name:");
+                if (promptedName !== null && promptedName.trim() !== "") {
+                    document.getElementById("stuName").value = promptedName.trim();
+                }
+            }
+        });
+
+        function clearOutput() {
+            let outputBox = document.getElementById("output-box");
+            outputBox.style.display = "none";
+            outputBox.innerHTML = "";
+        }
+
+        function evaluatePerformance(event) {
+            event.preventDefault();
+
+            let stuName = document.getElementById("stuName").value.trim();
+            let stuId = document.getElementById("stuId").value.trim();
+            let course = document.getElementById("stuCourse").value;
+            let genderInput = document.querySelector('input[name="gender"]:checked');
+            let gender = genderInput ? genderInput.value : "Not Selected";
+
+            let subjects = [];
+            document.querySelectorAll('input[name="subjects"]:checked').forEach(function (checkbox) {
+                subjects.push(checkbox.value);
+            });
+
+            let m1Text = document.getElementById("marks1").value.trim();
+            let m2Text = document.getElementById("marks2").value.trim();
+            let m3Text = document.getElementById("marks3").value.trim();
+
+            let outputBox = document.getElementById("output-box");
+            outputBox.style.display = "block";
+
+            if (stuName === "" || stuId === "" || course === "") {
+                outputBox.className = "result-fail";
+                outputBox.innerHTML = "<strong>Error:</strong> Please fill in Student Name, Student ID, and Course.";
+                return false;
+            }
+
+            if (m1Text === "" || m2Text === "" || m3Text === "") {
+                outputBox.className = "result-fail";
+                outputBox.innerHTML = "<strong>Error:</strong> Please enter marks for all three subjects.";
+                return false;
+            }
+
+            let marks1 = Number(m1Text);
+            let marks2 = Number(m2Text);
+            let marks3 = Number(m3Text);
+
+            // Comparison & logical operators to validate range 0–100
+            if (
+                isNaN(marks1) || isNaN(marks2) || isNaN(marks3)
+                || marks1 < 0 || marks1 > 100
+                || marks2 < 0 || marks2 > 100
+                || marks3 < 0 || marks3 > 100
+            ) {
+                outputBox.className = "result-fail";
+                outputBox.innerHTML = "<strong>Error:</strong> Entered marks must be strictly between 0 and 100 for every subject.";
+                return false;
+            }
+
+            // Arithmetic operators for total and average marks
+            let totalMarks = marks1 + marks2 + marks3;
+            let averageMarks = totalMarks / 3;
+
+            // Check whether the student passed all subjects
+            let passedAllSubjects = (marks1 >= 40) && (marks2 >= 40) && (marks3 >= 40);
+
+            // if-else-if-else statement for grade calculation
+            let grade;
+            if (!passedAllSubjects) {
+                grade = "Fail";
+            } else if (averageMarks >= 90) {
+                grade = "A+";
+            } else if (averageMarks >= 80) {
+                grade = "A";
+            } else if (averageMarks >= 70) {
+                grade = "B";
+            } else if (averageMarks >= 60) {
+                grade = "C";
+            } else if (averageMarks >= 40) {
+                grade = "D";
+            } else {
+                grade = "Fail";
+            }
+
+            // Conditional (ternary) operator for next-semester eligibility
+            let eligibility = passedAllSubjects
+                ? "Eligible for the Next Semester"
+                : "Not Eligible for the Next Semester";
+            let resultStatus = passedAllSubjects ? "Pass" : "Fail";
+
+            outputBox.className = passedAllSubjects ? "result-pass" : "result-fail";
+            outputBox.innerHTML =
+                "<h3>Academic Performance Report</h3>"
+                + "<strong>Student Name:</strong> " + stuName + "<br>"
+                + "<strong>Student ID:</strong> " + stuId + "<br>"
+                + "<strong>Course:</strong> " + course + " | <strong>Gender:</strong> " + gender + "<br>"
+                + "<strong>Subjects Enrolled:</strong> " + (subjects.length > 0 ? subjects.join(", ") : "None") + "<br>"
+                + "<strong>Total Marks:</strong> " + totalMarks + " / 300<br>"
+                + "<strong>Average Marks:</strong> " + averageMarks.toFixed(2) + "%<br>"
+                + "<strong>Grade:</strong> " + grade + "<br>"
+                + "<strong>Result:</strong> " + resultStatus + " (" + eligibility + ")";
+
+            return false;
+        }
+    </script>
+</body>
+</html>
